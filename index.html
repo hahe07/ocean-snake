@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#04121e">
+  <meta name="description" content="深海贪吃蛇：基于 Canvas 的海洋主题贪吃蛇小游戏，支持键盘、触屏、计分和最高分记录。">
+  <title>深海贪吃蛇 · Deep Sea Snake</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="page-glow page-glow--one" aria-hidden="true"></div>
+  <div class="page-glow page-glow--two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="深海贪吃蛇首页">
+      <span class="brand__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 15c3.5-5 7-5 10.5 0 2 3 5 3 6 1"/><path d="M7 9c2-3 5-3 7 0"/><circle cx="17.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="brand__text">DEEP SEA SNAKE<small>深海贪吃蛇</small></span>
+    </a>
+
+    <div class="topbar__actions">
+      <a class="topbar__link" href="https://hahe07.github.io/resume/" target="_blank" rel="noopener">← 返回简历</a>
+      <a class="topbar__link" href="https://github.com/hahe07/ocean-snake" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-button" id="muteBtn" type="button" aria-label="关闭音效" title="关闭音效">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path class="sound-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="sound-slash" d="m4 4 16 16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="game-page">
+    <div class="game-shell">
+      <div class="hud">
+        <div class="hud__item"><span>SCORE</span><strong id="scoreValue">0</strong></div>
+        <div class="hud__item"><span>BEST</span><strong id="bestValue">0</strong></div>
+        <div class="hud__item"><span>LENGTH</span><strong id="lengthValue">4</strong></div>
+        <div class="hud__item"><span>LEVEL</span><strong id="levelValue">1</strong></div>
+      </div>
+
+      <div class="board-wrap">
+        <canvas id="gameCanvas" width="640" height="640" tabindex="0" aria-label="深海贪吃蛇游戏画布"></canvas>
+
+        <div class="overlay" id="startOverlay">
+          <p class="overlay__eyebrow">DEEP SEA / SNAKE</p>
+          <h1>深海贪吃蛇</h1>
+          <p class="overlay__desc">穿过深海，收集发光能量。<br>别撞到边界，也别咬到自己。</p>
+          <div class="key-hints">
+            <span>↑ ↓ ← → / WASD</span>
+            <span>Space 暂停</span>
+            <span>Enter 开始</span>
+          </div>
+          <button class="button button--primary" id="startBtn" type="button">开始游戏</button>
+        </div>
+
+        <div class="overlay" id="gameOverOverlay" hidden>
+          <p class="overlay__eyebrow">GAME OVER</p>
+          <h1>游戏结束</h1>
+          <div class="result">
+            <div><span>本次得分</span><strong id="finalScore">0</strong></div>
+            <div><span>历史最高</span><strong id="finalBest">0</strong></div>
+          </div>
+          <button class="button button--primary" id="restartBtn" type="button">再来一次</button>
+        </div>
+
+        <div class="overlay" id="pauseOverlay" hidden>
+          <p class="overlay__eyebrow">PAUSED</p>
+          <h1>已暂停</h1>
+          <p class="overlay__desc">按 Space 或点击下面的按钮继续。</p>
+          <button class="button button--primary" id="resumeBtn" type="button">继续游戏</button>
+        </div>
+      </div>
+
+      <div class="game-actions">
+        <button class="button button--ghost" id="pauseBtn" type="button">暂停 / 继续</button>
+        <button class="button button--ghost" id="restartTopBtn" type="button">重新开始</button>
+      </div>
+
+      <div class="controls">
+        <div class="dpad" aria-label="方向控制">
+          <button class="dpad__btn dpad__btn--up" data-dir="up" type="button" aria-label="向上">↑</button>
+          <button class="dpad__btn dpad__btn--left" data-dir="left" type="button" aria-label="向左">←</button>
+          <span class="dpad__center" aria-hidden="true"></span>
+          <button class="dpad__btn dpad__btn--right" data-dir="right" type="button" aria-label="向右">→</button>
+          <button class="dpad__btn dpad__btn--down" data-dir="down" type="button" aria-label="向下">↓</button>
+        </div>
+
+        <div class="help">
+          <p class="eyebrow">HOW TO PLAY</p>
+          <h2>在深海里收集能量</h2>
+          <p>每吃到一颗发光能量，蛇身会变长，速度会逐渐加快。使用方向键、WASD、屏幕方向键或滑动操作。</p>
+          <div class="help__stats">
+            <span>最高分保存在本地浏览器</span>
+            <span>支持触屏</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Deep Sea Snake · 个人项目</span>
+    <span>Canvas / RequestAnimationFrame / LocalStorage</span>
+  </footer>
+
+  <script src="assets/js/game.js"></script>
+</body>
+</html>
